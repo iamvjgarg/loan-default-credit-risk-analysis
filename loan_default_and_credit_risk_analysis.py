@@ -2,7 +2,10 @@ import pandas as pd
 import numpy as np
 from pathlib import Path
 
-folder = Path(__file__).parent
+import os
+
+folder = Path(__file__).resolve().parent
+os.chdir(folder)
 
 customers = pd.read_csv(folder / "Customers.csv")
 loans = pd.read_csv(folder / "Loans.csv")
@@ -54,7 +57,8 @@ print(
 data["credit_category"] = pd.cut(
     data["credit_score"],
     bins=[0, 600, 700, 750, 1000],
-    labels=["Poor", "Average", "Good", "Excellent"]
+    labels=["Poor", "Average", "Good", "Excellent"],
+    right=False
 )
 
 print(
@@ -65,7 +69,7 @@ print(
 # Which age group has the highest loan default rate?
 data["age_group"] = pd.cut(
     data["age"],
-    bins=[0, 25, 35, 45, 60, 100],
+    bins=[0, 24, 35, 45, 60, 100],
     labels=["Below 25", "25-35", "36-45", "46-60", "Above 60"]
 )
 
@@ -98,7 +102,8 @@ print(
 data["loan_range"] = pd.cut(
     data["principal_amount_inr"],
     bins=[0, 100000, 500000, 1000000, float("inf")],
-    labels=["Below 1 Lakh", "1-5 Lakhs", "5-10 Lakhs", "Above 10 Lakhs"]
+    labels=["Below 1 Lakh", "1-5 Lakhs", "5-10 Lakhs", "Above 10 Lakhs"],
+    right=False
 )
 
 print(
@@ -110,7 +115,8 @@ print(
 data["interest_range"] = pd.cut(
     data["annual_interest_rate_pct"],
     bins=[0, 10, 15, 20, float("inf")],
-    labels=["Below 10%", "10-15%", "15-20%", "Above 20%"]
+    labels=["Below 10%", "10-15%", "15-20%", "Above 20%"],
+    right=False
 )
 
 print(

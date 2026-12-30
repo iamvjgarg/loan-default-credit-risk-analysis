@@ -13,55 +13,121 @@
 
 How can banks identify customers who are more likely to default on their loans?
 
-This project explores loan default patterns, customer credit risk, repayment behaviour, and recovery performance using a synthetic Indian banking dataset.
+This project explores loan default patterns, customer credit risk, repayment behaviour and overdue amounts using a synthetic Indian vehicle loan dataset. It covers car, two-wheeler and commercial vehicle loans.
 
-The goal is to transform raw data into meaningful business insights that can help financial institutions improve lending decisions and manage credit risk.
+The goal is to turn raw data into business insights that can help lenders improve lending decisions and manage credit risk.
 
 > ⚠️ **Disclaimer:** This project uses synthetically generated data for educational and portfolio purposes. All findings are illustrative and do not represent actual banking or customer data.
+
+## ⭐ Main Insight
+
+**Commercial vehicle loans are only 20% of all loans, but they account for 42% of defaults and 69% of the overdue amount.**
 
 ## 🎯 Business Objectives
 
 - 📊 Analyse the overall loan portfolio.
 - 🔍 Identify customer segments with higher default risk.
 - 💳 Evaluate repayment and delinquency patterns.
-- 🚗 Identify loan categories contributing most to overdue amounts.
+- 🚗 Identify the loan types contributing most to overdue amounts.
 - 📉 Understand the relationship between credit scores and loan defaults.
 - 💡 Develop data-driven recommendations for credit risk management.
 
-## 📁 Dataset Overview
+## 📂 Repository Files
 
-The project contains four interconnected datasets:
+| File | Description |
+|---|---|
+| `Customers.csv` | Customer details |
+| `Loans.csv` | Loan details |
+| `Repayments.csv` | Sample of EMI repayment records |
+| `Loan_Status.csv` | Loan status, overdue and default details |
+| `Loan_Default_And_Credit_Risk_Analysis_Compressed.xlsx` | Excel PivotTable analysis |
+| `loan_default_and_credit_risk_analysis.sql` | MySQL queries for the 15 business questions |
+| `loan_default_and_credit_risk_analysis.py` | Python analysis and charts |
+| `loan_default_and_credit_risk_analysis.pbix` | Interactive Power BI report |
+| `loan_default_and_credit_risk_analysis.pdf` | PDF copy of the Power BI report |
+
+## 📁 Dataset Overview
 
 | Dataset | Records | Description |
 |---|---:|---|
-| 👥 Customers | 50,000 | Customer demographics and employment details |
+| 👥 Customers | 50,000 | Customer demographics, employment and credit score |
 | 🏦 Loans | 75,000 | Loan amounts, interest rates, tenure and outstanding balances |
-| 💰 Repayments | 200,000 | EMI payment history and repayment status |
-| ⚠️ Loan Status | 75,000 | Default indicators, DPD and overdue information |
+| 💰 Repayments | 200,000 | A sample of EMI payment records |
+| ⚠️ Loan Status | 75,000 | Default indicators, days past due and overdue amounts |
 
-💱 All monetary values are represented in Indian Rupees (INR).
+- **Relationships:** `Customers` connects to `Loans` through `customer_id`. `Loans` connects to `Repayments` and `Loan_Status` through `loan_id`.
+- **Snapshot date:** 7 November 2026.
+- **Currency:** all monetary values are in Indian Rupees (INR).
+- **Default definition:** a loan is counted as defaulted when it is 90 or more days past due.
+
+<details>
+<summary><b>📖 Data dictionary (key columns)</b></summary>
+
+| Table | Column | Meaning |
+|---|---|---|
+| Customers | `customer_id` | Unique customer ID |
+| Customers | `age` | Customer age in years |
+| Customers | `city`, `state` | Customer location |
+| Customers | `employment_type` | Salaried, Self-Employed or Business Owner |
+| Customers | `monthly_income_inr` | Monthly income |
+| Customers | `credit_score` | Customer credit score |
+| Loans | `loan_id` | Unique loan ID |
+| Loans | `loan_type` | Car, Two-Wheeler or Commercial Vehicle |
+| Loans | `principal_amount_inr` | Loan amount disbursed |
+| Loans | `annual_interest_rate_pct` | Yearly interest rate (%) |
+| Loans | `tenure_months` | Loan period in months |
+| Loans | `emi_amount_inr` | Monthly instalment |
+| Loans | `outstanding_balance_inr` | Loan balance still to be repaid |
+| Repayments | `repayment_id` | Unique repayment record ID |
+| Repayments | `due_date`, `payment_date` | EMI due date and actual payment date |
+| Repayments | `emi_due_inr`, `amount_paid_inr` | EMI due and amount paid |
+| Repayments | `payment_status` | On Time, Late, Partial or Missed |
+| Loan_Status | `loan_status` | Active, Closed, Defaulted or Written Off |
+| Loan_Status | `current_dpd` | Current days past due (DPD) |
+| Loan_Status | `dpd_bucket` | Current, 1-29 Days, 30-59, 60-89 or 90+ |
+| Loan_Status | `overdue_amount_inr` | EMI amount that is past its due date |
+| Loan_Status | `default_flag` | 1 = defaulted, 0 = not defaulted |
+
+</details>
 
 ## 🛠️ Tools & Technologies
 
 | Tool | Purpose |
 |---|---|
-| 📗 Microsoft Excel | Data exploration, PivotTables and preliminary analysis |
-| 🗄️ MySQL | Data validation and business analysis queries |
-| 🐍 Python | Data cleaning, analysis and visualisation |
-| 🐼 Pandas & NumPy | Data manipulation and calculations |
-| 📊 Power BI | Interactive dashboards and reporting |
+| 📗 Microsoft Excel | Data exploration and PivotTables |
+| 🗄️ MySQL | Business analysis queries |
+| 🐍 Python (Pandas, Matplotlib) | Data analysis and charts |
+| 📊 Power BI | Data model, DAX measures and interactive dashboard |
 
 ## 🔄 Project Workflow
 
-1. 🏗️ **Data Generation:** Created synthetic Indian banking datasets.
-2. 📗 **Excel Analysis:** Explored data and performed PivotTable-based analysis.
-3. 🗄️ **SQL Analysis:** Imported relational datasets, validated records and answered business questions.
-4. 🐍 **Python Analysis:** Cleaned, transformed and analysed data using Pandas and NumPy.
+1. 🏗️ **Data Generation:** Created synthetic Indian vehicle loan datasets.
+2. 📗 **Excel Analysis:** Explored the data using PivotTables.
+3. 🗄️ **SQL Analysis:** Answered 15 business questions using joins, aggregations and `CASE` statements.
+4. 🐍 **Python Analysis:** Repeated the analysis in Pandas and created charts.
 5. 📊 **Power BI:** Developed a three-page interactive dashboard.
 
-## ❓ Business Questions Analysed
+## ▶️ How to Run
 
-The project addresses 15 important business questions:
+**SQL**
+1. In MySQL, create a database named `loan_risk_analysis_clean`.
+2. Import the four CSV files as tables named `customers`, `loans`, `repayments` and `loan_status`.
+3. Run `loan_default_and_credit_risk_analysis.sql`.
+
+**Python**
+1. Keep the script and the four CSV files in the same folder.
+2. Install the libraries: `pip install pandas numpy matplotlib`
+3. Run: `python loan_default_and_credit_risk_analysis.py`
+4. Close each chart window to continue to the next one.
+
+**Power BI**
+1. Open the `.pbix` file in Power BI Desktop. The data is already saved inside it.
+2. To refresh it, go to **Transform data > Data source settings** and change the file paths to your own folder.
+
+**Excel**
+- Open the workbook to view the PivotTables. The source sheets were removed to reduce the file size, so it cannot be refreshed.
+
+## ❓ Business Questions Analysed
 
 1. What is the overall loan portfolio size?
 2. How are loans distributed across loan types?
@@ -86,70 +152,81 @@ The project addresses 15 important business questions:
 | KPI | Result |
 |---|---:|
 | 🏦 Total Loans | **75,000** |
-| 💰 Total Disbursed | **₹37,417,368,000** |
-| 📉 Total Outstanding | **₹16,684,149,705.60** |
+| 💰 Total Disbursed | **₹3,741.74 crore** |
+| 📉 Total Outstanding | **₹1,668.41 crore** |
 | ⚠️ Defaulted Loans | **6,361** |
 | 📊 Default Rate | **8.48%** |
 
+### 🚗 Loan Type
+
+| Loan Type | Loans | Default Rate | Overdue Amount |
+|---|---:|---:|---:|
+| Commercial Vehicle | 15,340 | **17.58%** | ₹121.44 crore |
+| Car | 30,563 | 7.34% | ₹50.29 crore |
+| Two-Wheeler | 29,097 | 4.88% | ₹4.41 crore |
+
 ### 🔍 Credit Risk Insights
 
-- 🚗 Commercial vehicle loans recorded the highest default rate at **17.58%**.
-- 📉 Customers in the poor credit score category recorded a default rate of **23.70%**.
-- 👔 Self-employed customers recorded a default rate of **11.51%**.
-- 💰 Default rates increased with higher loan amounts across the analysed loan amount categories.
+- 📉 **Credit score:** the default rate falls from **23.93%** for poor scores (below 600) to **3.13%** for excellent scores (750 and above).
+- 👔 **Employment:** self-employed customers have a default rate of **11.51%**, compared with **6.22%** for salaried customers.
+- 🎂 **Age:** customers below 25 have the highest default rate at **11.58%**.
+- 📈 **Interest rate:** the default rate rises from **3.91%** for loans below 10% interest to **12.91%** for loans at 15–20%.
+- 💰 **Loan amount:** larger loans default more overall, but this is mainly because many of them are commercial vehicle loans. Car loans stay between 7.1% and 7.6% at every loan size, while the commercial vehicle rate falls from 22.7% to 16.1% as loans get larger. Loan type matters more than loan size.
 
 ### 💳 Repayment Performance
 
-| Payment Status | Repayments |
-|---|---:|
-| 🟢 On Time | 160,485 |
-| 🔴 Missed | 17,667 |
-| 🟠 Late | 16,188 |
-| 🟡 Partial | 5,660 |
-| **Total** | **200,000** |
+| Payment Status | Repayments | Share |
+|---|---:|---:|
+| 🟢 On Time | 160,485 | 80.24% |
+| 🔴 Missed | 17,667 | 8.83% |
+| 🟠 Late | 16,188 | 8.09% |
+| 🟡 Partial | 5,660 | 2.83% |
+| **Total** | **200,000** | **100%** |
 
-### 🚨 Recovery Insights
+Commercial vehicle loans have the highest missed payment rate at **16.98%**, compared with 7.51% for cars and 4.97% for two-wheelers.
 
-Commercial vehicle loans contributed approximately **₹121.44 crore** in overdue amounts, making them the largest overdue category in this dataset.
+### 🚨 Overdue Insights
+
+Loans in the 90+ DPD bucket hold about **₹171.45 crore**, or **97%** of the total overdue amount of ₹176.15 crore.
 
 ## 📊 Power BI Dashboard
 
-The Power BI report consists of three interactive pages.
-
 ### 1️⃣ Executive Overview
 
-A high-level view of the loan portfolio, total disbursements, outstanding amounts, default rate and repayment performance.
+A high-level view of the loan portfolio, default rates, overdue amounts and repayment performance.
 
-<img width="1402" height="807" alt="1" src="https://github.com/user-attachments/assets/5293afeb-ec8f-4b46-9fe3-9765cc840cad" />
+![Executive Overview](dashboard_page_1.png)
 
 ### 2️⃣ Default Risk Analysis
 
-An analysis of default patterns across credit scores, employment types, age groups, states, loan amounts, interest rates and loan tenure.
+Default patterns by credit score, employment type, age group, state, loan type, loan amount, interest rate and tenure.
 
-<img width="1402" height="805" alt="2" src="https://github.com/user-attachments/assets/f40046c4-aa9a-44b6-81d2-cc0a898e55f5" />
+![Default Risk Analysis](dashboard_page_2.png)
 
 ### 3️⃣ Repayment & Recovery Analysis
 
-An analysis of repayment behaviour, missed and late payments, DPD buckets and overdue amounts across loan categories.
+Missed, partial and late payment rates, DPD buckets and overdue amounts by loan type.
 
-<img width="1402" height="802" alt="3" src="https://github.com/user-attachments/assets/4ed6f35c-5d4e-41e8-a24b-0e8381c85e37" />
+![Repayment and Recovery Analysis](dashboard_page_3.png)
 
 ## 💡 Business Recommendations
 
 Based on the illustrative analysis:
 
-- 🔍 Strengthen credit assessment for applicants with lower credit scores.
-- 🚗 Monitor commercial vehicle loans more closely due to higher default rates and overdue exposure.
-- 👔 Develop suitable risk assessment strategies for self-employed borrowers.
-- 💰 Apply additional credit checks to high-value loans.
-- 🚨 Prioritise collection efforts for accounts in higher DPD buckets.
-- 📊 Use repayment behaviour to identify early warning signals.
+- 🚗 Review commercial vehicle lending first, because it has the highest default rate and overdue amount.
+- 🔍 Strengthen credit assessment for applicants with scores below 600.
+- 👔 Use suitable income checks for self-employed borrowers.
+- 💰 Assess risk by loan type and credit score rather than by loan size alone.
+- 🚨 Contact borrowers early, before their loans reach the 90+ DPD bucket.
+- 📊 Use missed and late payments as early warning signals.
 
 ## ⚠️ Project Limitations
 
-- All datasets are synthetically generated.
-- Findings are illustrative and may not reflect real-world banking behaviour.
-- Recommendations would require validation using actual banking data before operational implementation.
+- All datasets are synthetically generated, so the findings may not reflect real banking behaviour.
+- The repayments file is a sample, with about 2.7 records per loan, and 73% of its records are from 2026. It does not show the full repayment history.
+- Some groups are small. For example, only 242 loans belong to customers above 60.
+- The Excel PivotTables use slightly different age and credit score groups from SQL, Python and Power BI.
+- The analysis shows patterns, not causes. Recommendations would need testing on real banking data.
 
 ## 🏁 Conclusion
 
@@ -157,13 +234,12 @@ This project demonstrates an end-to-end data analytics workflow using **Excel, S
 
 It showcases my ability to:
 
-- Clean and prepare datasets.
-- Work with relational databases.
+- Work with related datasets.
 - Write business-focused SQL queries.
-- Perform exploratory data analysis.
-- Build meaningful visualisations.
-- Develop interactive dashboards.
-- Translate analytical findings into business recommendations.
+- Perform exploratory data analysis in Python.
+- Build DAX measures and interactive dashboards.
+- Compare results across tools to check accuracy.
+- Translate findings into business recommendations.
 
 ---
 
@@ -171,5 +247,4 @@ It showcases my ability to:
 
 **Domain:** Banking & Financial Services | Credit Risk Analytics
 
-**Skills Demonstrated:** Data Cleaning | SQL | Python | Excel | Data Visualisation | Power BI | Business Analysis
-
+**Skills Demonstrated:** SQL | Python | Excel | Power BI | DAX | Data Visualisation | Business Analysis
